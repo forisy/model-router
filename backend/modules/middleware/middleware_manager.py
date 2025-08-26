@@ -156,25 +156,18 @@ class MiddlewareManager:
             # 处理请求中间件
             context = self.process_request(request, chain_name)
             
-            # 如果请求处理中有错误，直接返回错误响应
+            # 如果请求处理中有错误或被中断，直接返回错误响应
             if context.has_errors() or not context.should_continue:
                 return self.create_error_response(context)
                 
             # 执行业务逻辑
-            try:
-                result = handler(context)
-                
-                # 如果结果是Response对象，直接设置到context
-                if isinstance(result, Response):
-                    context.response = result
-                else:
-                    # 否则创建JSON响应
-                    context.response = jsonify(result) if result is not None else jsonify({})
-                    
-            except Exception as e:
-                self.logger.error(f"业务处理失败: {str(e)}")
-                context.set_error(f"业务处理错误: {str(e)}", 500)
-                return self.create_error_response(context)
+            result = handler(context)
+            
+            # 简化响应处理逻辑
+            if isinstance(result, Response):
+                context.response = result
+            else:
+                context.response = jsonify(result) if result is not None else jsonify({})
                 
             # 处理响应中间件
             context = self.process_response(context, chain_name)
@@ -183,11 +176,8 @@ class MiddlewareManager:
             if context.has_errors():
                 return self.create_error_response(context)
                 
-            # 对于流式响应，确保不进行额外的处理，直接返回
-            if context.response and hasattr(context.response, 'direct_passthrough') and context.response.direct_passthrough:
-                return context.response
-                
-            return context.response or jsonify({})
+            # 直接返回响应，减少不必要的检查
+            return context.response
             
         except Exception as e:
             self.logger.error(f"中间件执行失败: {str(e)}")

@@ -781,13 +781,11 @@ class ModelManager:
             # 递归调用获取实际模型的配置
             return self.get_model_config(selected_model_id)
         
-        # 检查缓存中是否存在模型配置
-        if hasattr(self, '_model_config_cache') and model_id in self._model_config_cache:
-            cached_config = self._model_config_cache[model_id]
-            # 检查缓存是否过期（1分钟）
-            if time.time() - cached_config.get('cached_at', 0) < 60:
-                logger.debug(f"从缓存获取模型配置: {model_id}")
-                return cached_config['config']
+        # 检查缓存中是否存在模型配置（优化缓存检查）
+        cache_entry = getattr(self, '_model_config_cache', {}).get(model_id)
+        if cache_entry and time.time() - cache_entry.get('cached_at', 0) < 60:
+            logger.debug(f"从缓存获取模型配置: {model_id}")
+            return cache_entry['config']
         
         if model_id not in self.flattened_models:
             # 检查模型是否存在但被禁用

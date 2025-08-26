@@ -270,50 +270,7 @@ class ModelService:
             
         return adapter
 
-    def _adjust_adapter_for_large_request(self, adapter, adapter_config, provider_settings, model_config, request_data, request_size, log_prefix):
-        """
-        根据请求大小调整适配器配置
-        
-        :param adapter: 当前适配器实例
-        :param adapter_config: 适配器配置
-        :param provider_settings: 提供商设置
-        :param model_config: 模型配置
-        :param request_data: 请求数据
-        :param request_size: 请求大小
-        :param log_prefix: 日志前缀
-        :return: 调整后的适配器实例
-        """
-        # 对于超大请求（10MB以上），应用特殊超时设置
-        if request_size > 10 * 1024 * 1024:
-            logger.info(f"检测到超大请求 ({request_size} 字符)，应用特殊超时设置")
-            adapter_config["timeout"] = 300  # 5分钟
-            adapter_config["connection_timeout"] = 60  # 1分钟
-            adapter_config["retry_attempts"] = 3
-            
-            # 重新创建适配器以应用新的超时设置
-            adapter = ModelAdapter(adapter_config, {
-                **provider_settings,
-                "id": model_config.get("provider")
-            }, self.model_manager)
-            logger.info(f"适配器已重新配置（超大请求），超时时间: {adapter_config['timeout']}秒，连接超时: {adapter_config['connection_timeout']}秒，重试次数: {adapter_config['retry_attempts']}")
-        # 对于大请求（5MB以上），动态调整超时设置
-        elif request_size > 5 * 1024 * 1024:
-            logger.info(f"检测到大请求 ({request_size} 字符)，优化超时设置")
-            # 根据请求大小动态增加超时时间
-            size_factor = min(request_size / (5 * 1024 * 1024), 9)  # 最多增加9倍
-            adapter_config["timeout"] = max(adapter_config.get("timeout", 60), int(60 * (1 + size_factor)))
-            adapter_config["connection_timeout"] = max(adapter_config.get("connection_timeout", 10), int(20 * (1 + size_factor/3)))
-            # 增加重试次数
-            adapter_config["retry_attempts"] = 3
-            
-            # 重新创建适配器以应用新的超时设置
-            adapter = ModelAdapter(adapter_config, {
-                **provider_settings,
-                "id": model_config.get("provider")
-            }, self.model_manager)
-            logger.info(f"适配器已重新配置，超时时间: {adapter_config['timeout']}秒，连接超时: {adapter_config['connection_timeout']}秒，重试次数: {adapter_config['retry_attempts']}")
-            
-        return adapter
+    # 删除重复的 _adjust_adapter_for_large_request 方法，使用 _optimize_adapter_for_large_request 替代
 
     def _handle_model_request_and_format_response(self, model_name: str, adapter_method_name: str, request_data: Dict[str, Any], log_prefix: str) -> Union[Response, Tuple[Dict, int]]:
         """处理模型请求并格式化响应"""

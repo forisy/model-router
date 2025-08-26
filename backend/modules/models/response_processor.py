@@ -56,14 +56,19 @@ class ResponseProcessor:
             response_type = self.classifier.classify(result)
             logger.debug(f"响应类型分类: {response_type.value}")
             
-            # 使用StyleManager获取风格信息
+            # 使用StyleManager获取风格信息（带缓存）
             endpoint_style, provider_style = style_manager.get_styles(
                 provider_name, request_data
             )
             
-            # 验证风格配置（仅在需要时）
+            # 验证风格配置（仅在需要时，避免重复验证）
             if validate:
-                self._validate_and_log_config(endpoint_style, provider_style, provider_name, response_type.value)
+                # 合并风格获取和验证步骤，减少重复调用
+                validation_results = style_manager.validate_style_config(
+                    endpoint_style, provider_name, 
+                    getattr(self, '_provider_settings_cache', {}).get(provider_name)
+                )
+                self._handle_validation_results(validation_results)
             
             # 获取对应的处理器并处理响应
             handler = self.handler_factory.get_handler(

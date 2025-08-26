@@ -280,30 +280,16 @@ class ApiKeyApplicationService(ApiKeyApplicationServiceInterface):
     def authenticate_api_key(self, key: str) -> Dict[str, Any]:
         """API密钥认证"""
         try:
-            api_key_entity = self.api_key_repository.find_by_key(key)
-            if not api_key_entity:
-                return {"success": False, "message": "API密钥不存在"}
+            # 复用验证逻辑
+            validation_result = self._validate_and_update_api_key(key)
             
-            # 检查API密钥是否激活
-            if not api_key_entity.is_active:
-                return {"success": False, "message": "API密钥已停用"}
+            # 如果验证失败，返回认证失败信息
+            if not validation_result["valid"]:
+                return {"success": False, "message": validation_result["message"]}
             
-            # 检查API密钥是否过期
-            if api_key_entity.expires_at and api_key_entity.expires_at < datetime.utcnow():
-                return {"success": False, "message": "API密钥已过期"}
-            
-            # 更新最后使用时间
-            api_key_entity.last_used_at = datetime.utcnow()
-            self.api_key_repository.update(api_key_entity)
-            
-            # 获取用户信息
-            user = None
-            if api_key_entity.user_id:
-                user = self.user_repository.find_by_id(api_key_entity.user_id)
-            
-            # 如果API密钥有关联用户，检查用户是否有效
-            if api_key_entity.user_id and (not user or not user.is_active):
-                return {"success": False, "message": "关联用户不存在或已停用"}
+            # 认证成功，返回详细信息
+            api_key_entity = validation_result["api_key_entity"]
+            user = validation_result["user"]
             
             return {
                 "success": True,
@@ -320,30 +306,16 @@ class ApiKeyApplicationService(ApiKeyApplicationServiceInterface):
     def validate_api_key(self, api_key: str) -> Optional[Dict[str, Any]]:
         """验证API密钥"""
         try:
-            api_key_entity = self.api_key_repository.find_by_key(api_key)
-            if not api_key_entity:
+            # 复用验证逻辑
+            validation_result = self._validate_and_update_api_key(api_key)
+            
+            # 如果验证失败，返回None
+            if not validation_result["valid"]:
                 return None
             
-            # 检查API密钥是否激活
-            if not api_key_entity.is_active:
-                return None
-            
-            # 检查API密钥是否过期
-            if api_key_entity.expires_at and api_key_entity.expires_at < datetime.utcnow():
-                return None
-            
-            # 更新最后使用时间
-            api_key_entity.last_used_at = datetime.utcnow()
-            self.api_key_repository.update(api_key_entity)
-            
-            # 获取用户信息
-            user = None
-            if api_key_entity.user_id:
-                user = self.user_repository.find_by_id(api_key_entity.user_id)
-            
-            # 如果API密钥有关联用户，检查用户是否有效
-            if api_key_entity.user_id and (not user or not user.is_active):
-                return None
+            # 验证成功，返回详细信息
+            api_key_entity = validation_result["api_key_entity"]
+            user = validation_result["user"]
             
             return {
                 "api_key_id": api_key_entity.id.value,
@@ -355,6 +327,40 @@ class ApiKeyApplicationService(ApiKeyApplicationServiceInterface):
         except Exception as e:
             logger.error(f"API密钥验证异常: {str(e)}")
             return None
+    
+    def _validate_and_update_api_key(self, key: str) -> Dict[str, Any]:
+        """验证API密钥并更新使用时间"""
+        # 查找API密钥
+        api_key_entity = self.api_key_repository.find_by_key(key)
+        if not api_key_entity:
+            return {"valid": False, "message": "API密钥不存在"}
+        
+        # 检查API密钥是否激活
+        if not api_key_entity.is_active:
+            return {"valid": False, "message": "API密钥已停用"}
+        
+        # 检查API密钥是否过期
+        if api_key_entity.expires_at and api_key_entity.expires_at < datetime.utcnow():
+            return {"valid": False, "message": "API密钥已过期"}
+        
+        # 更新最后使用时间
+        api_key_entity.last_used_at = datetime.utcnow()
+        self.api_key_repository.update(api_key_entity)
+        
+        # 获取用户信息
+        user = None
+        if api_key_entity.user_id:
+            user = self.user_repository.find_by_id(api_key_entity.user_id)
+        
+        # 如果API密钥有关联用户，检查用户是否有效
+        if api_key_entity.user_id and (not user or not user.is_active):
+            return {"valid": False, "message": "关联用户不存在或已停用"}
+        
+        return {
+            "valid": True,
+            "api_key_entity": api_key_entity,
+            "user": user
+        }
             
     def revoke_api_key(self, api_key_id: str) -> bool:
         """撤销API密钥"""

@@ -178,7 +178,8 @@ class StreamResponseHandler(BaseResponseHandler):
 
     def _transform_chunk_if_needed(self, chunk: bytes, model_name: str) -> bytes:
         """如果需要，转换数据块"""
-        if not (self.needs_transformation and global_config.is_transformers_enabled() and chunk):
+        # 合并条件检查，减少嵌套
+        if not chunk or not self.needs_transformation or not global_config.is_transformers_enabled():
             return chunk
             
         # 只对SSE数据块进行转换
@@ -188,14 +189,15 @@ class StreamResponseHandler(BaseResponseHandler):
         try:
             # 提取JSON数据
             data_content = chunk[5:].strip().decode('utf-8')
-            if not (data_content and data_content != '[DONE]'):
+            if not data_content or data_content == '[DONE]':
                 return chunk
                 
             json_data = json.loads(data_content)
             # 转换响应数据：将provider_style转换为endpoint_style
             # 先转换为内部格式，再转换为端点格式
-            internal_data = self.provider_transformer.response_to_internal_format(json_data, model_name or self.model_name or "")
-            transformed_data = self.endpoint_transformer.response_from_internal_format(internal_data, model_name or self.model_name or "")
+            model_name_to_use = model_name or self.model_name or ""
+            internal_data = self.provider_transformer.response_to_internal_format(json_data, model_name_to_use)
+            transformed_data = self.endpoint_transformer.response_from_internal_format(internal_data, model_name_to_use)
             # 重新序列化为SSE格式
             return f"data: {json.dumps(transformed_data, ensure_ascii=False)}\n\n".encode('utf-8')
         except (json.JSONDecodeError, UnicodeDecodeError):
