@@ -62,7 +62,7 @@ Model Router 是一个现代化的 AI 模型管理与路由服务，提供统一
 
 ```bash
 # 1. 克隆项目
-git clone https://github.com/your-username/model-router.git
+git clone https://github.com/forisy/model-router.git
 cd model-router
 
 # 2. 创建 .env 文件并配置环境变量
@@ -324,7 +324,7 @@ OPENROUTER_API_KEY=your_api_key
 
 ## 📞 支持
 
-- 如果您发现 bug，请在 GitHub 上提交 [issue](https://github.com/your-username/model-router/issues)
+- 如果您发现 bug，请在 GitHub 上提交 [issue](https://github.com/forisy/model-router/issues)
 - 如需新功能，请提交 feature request
 - 欢迎加入我们的讨论
 
