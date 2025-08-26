@@ -1,0 +1,194 @@
+{
+    "providers": {
+        "openrouter": {
+            "id": "openrouter",
+            "name": "openrouter",
+            "api_base": "https://openrouter.ai/api/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "method": "POST",
+            "timeout": 30,
+            "authentication": {
+                "type": "bearer",
+                "header": "Authorization",
+                "token": "${OPENROUTER_API_KEY}"
+            },
+            "proxy": {
+                "http": "http://proxy.example.com:8080",
+                "https": "https://proxy.example.com:8080"
+            },
+            "enabled": true
+        },
+        "moonshot": {
+            "api_base": "https://api.moonshot.cn/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${MOONSHOT_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": false,
+            "id": "moonshot",
+            "method": "POST",
+            "name": "月之暗面",
+            "timeout": 30
+        },
+        "dashscope": {
+            "api_base": "https://dashscope.aliyuncs.com/compatible-mode/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${DASHSCOPE_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": true,
+            "id": "dashscope",
+            "method": "POST",
+            "timeout": 30
+        },
+        "siliconflow": {
+            "api_base": "https://api.siliconflow.cn/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${SILICONFLOW_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": false,
+            "id": "siliconflow",
+            "method": "POST",
+            "name": "硅基流动",
+            "timeout": "30"
+        },
+        "aihubmix": {
+            "api_base": "https://aihubmix.com/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${AIHUBMIX_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": false,
+            "id": "aihubmix",
+            "method": "POST",
+            "name": "AiHubMix",
+            "timeout": 30
+        },
+        "ocoolai": {
+            "api_base": "https://api.ocoolai.com/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${OCoolAI_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": false,
+            "id": "ocoolai",
+            "method": "POST",
+            "name": "ocoolai",
+            "timeout": "30"
+        },
+        "deepseek": {
+            "api_base": "https://api.deepseek.com/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${DEEPSEEK_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": false,
+            "id": "deepseek",
+            "method": "POST",
+            "name": "深度求索",
+            "timeout": 30
+        },
+        "newapi": {
+            "api_base": "https://api.improve-rei1.eu.org/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${NEWAPI_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": false,
+            "id": "newapi",
+            "method": "POST",
+            "name": "公益api",
+            "timeout": 30
+        },
+        "gemini": {
+            "api_base": "https://generativelanguage.googleapis.com/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "key": "${GEMINI_API_KEY}",
+                "query_param": "key",
+                "type": "query_key"
+            },
+            "enabled": false,
+            "id": "gemini",
+            "method": "POST",
+            "name": "Gemini",
+            "timeout": 30
+        },
+        "ollama": {
+            "api_base": "http://host.docker.internal:11434/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "ollama",
+                "type": "bearer"
+            },
+            "enabled": true,
+            "id": "ollama",
+            "method": "POST",
+            "name": "Ollama",
+            "timeout": 30
+        },
+        "modelscope": {
+            "api_base": "https://api-inference.modelscope.cn/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "authentication": {
+                "header": "Authorization",
+                "token": "${MODELSCOPE_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": true,
+            "id": "modelscope",
+            "method": "POST",
+            "name": "modelscope",
+            "timeout": 30
+        }
+    }
+}

@@ -1,0 +1,76 @@
+{
+  "general": {
+    "model_types": {
+      "embedding": {
+        "keywords": ["embedding", "embed"],
+        "type": "embedding",
+        "input_modalities": ["text"],
+        "output_modalities": ["vector"]
+      },
+      "multimodal": {
+        "keywords": ["vision", "image"],
+        "type": "multimodal",
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"]
+      },
+      "audio": {
+        "keywords": ["audio", "speech"],
+        "type": "audio",
+        "input_modalities": ["audio"],
+        "output_modalities": ["text"]
+      },
+      "reranking": {
+        "keywords": ["rerank"],
+        "type": "reranking",
+        "input_modalities": ["text"],
+        "output_modalities": ["scores"]
+      }
+    },
+    "model_sizes": {
+      "small": {
+        "keywords": ["mini", "small", "tiny"],
+        "speed": "fast",
+        "cost": "low"
+      },
+      "medium": {
+        "keywords": ["medium", "turbo"],
+        "speed": "medium",
+        "cost": "medium"
+      },
+      "large": {
+        "keywords": ["large", "big", "pro"],
+        "speed": "slow",
+        "cost": "high"
+      }
+    },
+    "special_features": {
+      "vision": {
+        "keywords": ["vision"]
+      },
+      "function_calling": {
+        "keywords": ["function", "tool"]
+      },
+      "instruction_following": {
+        "keywords": ["instruct"]
+      },
+      "chat_optimized": {
+        "keywords": ["chat"]
+      },
+      "streaming": {
+        "keywords": ["stream"]
+      }
+    }
+  },
+  "openai": {
+    "special_rules": {
+      "gpt_models_support_function_calling": true,
+      "gpt_models_support_streaming": true
+    }
+  },
+  "anthropic": {
+    "special_rules": {
+      "claude_models_support_function_calling": true,
+      "claude_models_support_streaming": true
+    }
+  }
+}

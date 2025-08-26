@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Palette -->
+  <!-- Navy: #0F2A3D, Turquoise: #4CC9D9, Orange: #FF6A3A, Background: #F6F8FB -->
+  <defs>
+    <style>
+      .stroke { stroke:#0F2A3D; stroke-width:20; stroke-linecap:round; stroke-linejoin:round; }
+      .router-body { fill:#FFFFFF; }
+      .bg { fill:#F6F8FB; }
+    </style>
+  </defs>
+
+  <!-- Optional soft background (comment out if not needed) -->
+  <rect class="bg" x="0" y="0" width="512" height="512" rx="64" ry="64"/>
+
+  <!-- Router base -->
+  <rect x="72" y="308" width="368" height="116" rx="30" ry="30" class="stroke router-body"/>
+
+  <!-- Router vents (left) -->
+  <line x1="120" y1="350" x2="220" y2="350" class="stroke"/>
+  <line x1="120" y1="386" x2="220" y2="386" class="stroke"/>
+
+  <!-- Router indicator dots (right) -->
+  <circle cx="340" cy="368" r="10" fill="#0F2A3D"/>
+  <circle cx="380" cy="368" r="10" fill="#0F2A3D"/>
+  <circle cx="420" cy="368" r="10" fill="#0F2A3D"/>
+
+  <!-- Branch / stem -->
+  <line x1="256" y1="308" x2="256" y2="180" class="stroke"/>
+  <line x1="256" y1="230" x2="332" y2="230" class="stroke"/>
+
+  <!-- Nodes -->
+  <circle cx="256" cy="150" r="34" fill="#4CC9D9" stroke="#0F2A3D" stroke-width="20"/>
+  <circle cx="368" cy="230" r="34" fill="#FF6A3A" stroke="#0F2A3D" stroke-width="20"/>
+</svg>

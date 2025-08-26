@@ -1,0 +1,12 @@
+{
+  "endpoint_styles": {
+    "/chat/completions": "openai",
+    "/messages": "anthropic",
+    "/responses": "openai",
+    "/v1beta/models/{model}:generateContent": "gemini",
+    "/v1beta/models/{model}:streamGenerateContent": "gemini",
+    "/embeddings": "openai",
+    "/rerank": "openai",
+    "/images/generations": "openai"
+  }
+}

@@ -1,0 +1,250 @@
+{
+  "providers": {
+    "dashscope": {
+      "provider_id": "dashscope",
+      "models": [
+        {
+          "group_name": "Qwen Plus 系列",
+          "model_names": [
+            "dashscope/qwen-plus",
+            "dashscope/qwen-plus-2025-07-14",
+            "dashscope/qwen-plus-2025-04-28"
+          ],
+          "mode": "standard",
+          "token_pricing": [
+            {
+              "token_type": "prompt",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0.0008
+                }
+              ]
+            },
+            {
+              "token_type": "completion",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0.002
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_name": "Qwen Plus 系列",
+          "model_names": [
+            "dashscope/qwen-plus-2025-01-25",
+            "dashscope/qwen-plus-1125",
+            "dashscope/qwen-plus-1127"
+          ],
+          "mode": "standard",
+          "token_pricing": [
+            {
+              "token_type": "prompt",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0.0008
+                }
+              ]
+            },
+            {
+              "token_type": "completion",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0.002
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_name": "Qwen Plus Latest 系列",
+          "model_names": [
+            "dashscope/qwen-plus-latest",
+            "dashscope/qwen-plus-2025-07-28"
+          ],
+          "mode": "standard",
+          "token_pricing": [
+            {
+              "token_type": "prompt",
+              "tiers": [
+                {
+                  "limit": 128,
+                  "price_per_1k": 0.0008
+                },
+                {
+                  "limit": 256,
+                  "price_per_1k": 0.0024
+                },
+                {
+                  "limit": 1000,
+                  "price_per_1k": 0.0048
+                }
+              ]
+            },
+            {
+              "token_type": "completion",
+              "tiers": [
+                {
+                  "limit": 128,
+                  "price_per_1k": 0.002
+                },
+                {
+                  "limit": 256,
+                  "price_per_1k": 0.02
+                },
+                {
+                  "limit": 1000,
+                  "price_per_1k": 0.048
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_name": "Qwen Plus Latest 系列",
+          "model_names": [
+            "dashscope/qwen-plus-latest",
+            "dashscope/qwen-plus-2025-07-28"
+          ],
+          "mode": "thinking",
+          "token_pricing": [
+            {
+              "token_type": "prompt",
+              "tiers": [
+                {
+                  "limit": 128,
+                  "price_per_1k": 0.0008
+                },
+                {
+                  "limit": 256,
+                  "price_per_1k": 0.0024
+                },
+                {
+                  "limit": 1000,
+                  "price_per_1k": 0.0048
+                }
+              ]
+            },
+            {
+              "token_type": "completion",
+              "tiers": [
+                {
+                  "limit": 128,
+                  "price_per_1k": 0.008
+                },
+                {
+                  "limit": 256,
+                  "price_per_1k": 0.024
+                },
+                {
+                  "limit": 1000,
+                  "price_per_1k": 0.064
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "default": {
+      "provider_id": "default",
+      "models": [
+        {
+          "group_name": "默认模型组",
+          "model_names": [
+            "default"
+          ],
+          "mode": "standard",
+          "token_pricing": [
+            {
+              "token_type": "prompt",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            },
+            {
+              "token_type": "completion",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            },
+            {
+              "token_type": "cached",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            },
+            {
+              "token_type": "audio",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "group_name": "默认模型组",
+          "model_names": [
+            "default"
+          ],
+          "mode": "thinking",
+          "token_pricing": [
+            {
+              "token_type": "prompt",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            },
+            {
+              "token_type": "completion",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            },
+            {
+              "token_type": "cached",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            },
+            {
+              "token_type": "audio",
+              "tiers": [
+                {
+                  "limit": -1,
+                  "price_per_1k": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

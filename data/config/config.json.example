@@ -1,0 +1,38 @@
+{
+    "global": {
+        "enable_transformers": true,
+        "default_endpoint_style": "openai"
+    },
+    "providers": {
+        "openrouter": {
+            "api_base": "https://openrouter.ai/api/v1/",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${OPENROUTER_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": true,
+            "id": "openrouter",
+            "method": "POST",
+            "models_url": "https://openrouter.ai/api/v1/models",
+            "timeout": 30,
+            "proxy": {
+                "http": "http://proxy.example.com:8080",
+                "https": "https://proxy.example.com:8080"
+            }
+        },
+        "dashscope": {
+            "api_base": "https://dashscope.aliyuncs.com/compatible-mode/v1/",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${DASHSCOPE_API_KEY}",
+                "type": "bearer"
+            },
+            "enabled": true,
+            "id": "dashscope",
+            "method": "POST",
+            "models_url": "https://dashscope.aliyuncs.com/compatible-mode/v1/models",
+            "timeout": 30
+        }
+    }
+}

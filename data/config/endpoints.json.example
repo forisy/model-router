@@ -1,0 +1,36 @@
+{
+    "capabilities": {
+        "chat": {
+            "urls": [
+                "/chat/completions",
+                "/messages",
+                "/responses",
+                "/v1beta/models/{model}:generateContent",
+                "/v1beta/models/{model}:streamGenerateContent"
+            ],
+            "method": "create_chat",
+            "description": "聊天"
+        },
+        "embeddings": {
+            "urls": [
+                "/embeddings"
+            ],
+            "method": "create_embeddings",
+            "description": "嵌入"
+        },
+        "rerank": {
+            "urls": [
+                "/rerank"
+            ],
+            "method": "create_rerank",
+            "description": "重排"
+        },
+        "image_generations": {
+            "urls": [
+                "/images/generations"
+            ],
+            "method": "create_image_generations",
+            "description": "图像生成"
+        }
+    }
+}

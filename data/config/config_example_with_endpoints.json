@@ -1,0 +1,61 @@
+{
+    "providers": {
+        "openrouter": {
+            "id": "openrouter",
+            "name": "openrouter",
+            "api_style": "openai",
+            "api_base": "https://openrouter.ai/api/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "models": "https://openrouter.ai/api/v1/models"
+            },
+            "method": "POST",
+            "timeout": 300,
+            "enabled": true,
+            "authentication": {
+                "type": "bearer",
+                "header": "Authorization",
+                "token": "${OPENROUTER_API_KEY}"
+            },
+            "proxy": {}
+        },
+        "moonshot": {
+            "api_base": "https://api.moonshot.cn/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${MOONSHOT_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "models": "https://api.moonshot.cn/v1/models"
+            },
+            "enabled": true,
+            "id": "moonshot",
+            "method": "POST",
+            "name": "月之暗面",
+            "proxy": {},
+            "timeout": 300
+        },
+        "dashscope": {
+            "api_base": "https://dashscope.aliyuncs.com/compatible-mode/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${DASHSCOPE_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "models": "https://dashscope.aliyuncs.com/compatible-mode/v1/models"
+            },
+            "enabled": true,
+            "id": "dashscope",
+            "method": "POST",
+            "proxy": {},
+            "timeout": 300,
+            "name": "阿里云百炼"
+        }
+    }
+}

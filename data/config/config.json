@@ -1,0 +1,267 @@
+{
+    "global": {
+        "enable_transformers": false,
+        "default_endpoint_style": "openai"
+    },
+    "providers": {
+        "openrouter": {
+            "id": "openrouter",
+            "name": "openrouter",
+            "api_style": "openai",
+            "api_base": "https://openrouter.ai/api/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "method": "POST",
+            "timeout": 300,
+            "enabled": true,
+            "authentication": {
+                "type": "bearer",
+                "header": "Authorization",
+                "token": "${OPENROUTER_API_KEY}"
+            },
+            "proxy": {}
+        },
+        "moonshot": {
+            "api_base": "https://api.moonshot.cn/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${MOONSHOT_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": true,
+            "id": "moonshot",
+            "method": "POST",
+            "name": "月之暗面",
+            "proxy": {},
+            "timeout": 300
+        },
+        "dashscope": {
+            "api_base": "https://dashscope.aliyuncs.com/compatible-mode/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${DASHSCOPE_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": true,
+            "id": "dashscope",
+            "method": "POST",
+            "proxy": {},
+            "timeout": 300,
+            "name": "阿里云百炼"
+        },
+        "siliconflow": {
+            "api_base": "https://api.siliconflow.cn/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${SILICONFLOW_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": true,
+            "id": "siliconflow",
+            "method": "POST",
+            "name": "硅基流动",
+            "proxy": {},
+            "timeout": 300
+        },
+        "aihubmix": {
+            "api_base": "https://aihubmix.com/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${AIHUBMIX_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": true,
+            "id": "aihubmix",
+            "method": "POST",
+            "name": "AiHubMix",
+            "timeout": 300,
+            "proxy": {}
+        },
+        "ocoolai": {
+            "api_base": "https://api.ocoolai.com/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${OCoolAI_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": true,
+            "id": "ocoolai",
+            "method": "POST",
+            "name": "ocoolai",
+            "timeout": 300,
+            "proxy": {}
+        },
+        "deepseek": {
+            "api_base": "https://api.deepseek.com/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${DEEPSEEK_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": true,
+            "id": "deepseek",
+            "method": "POST",
+            "name": "深度求索",
+            "timeout": 300,
+            "proxy": {}
+        },
+        "improve": {
+            "api_base": "https://api.improve-rei1.eu.org/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${IMPROVE_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": false,
+            "id": "improve",
+            "method": "POST",
+            "name": "公益api",
+            "proxy": {},
+            "timeout": 300
+        },
+        "imerji": {
+            "api_base": "http://llm.imerji.cn/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${IMERJI_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": false,
+            "id": "imerji",
+            "method": "POST",
+            "name": "imerji",
+            "proxy": {},
+            "timeout": 300
+        },
+        "gemini": {
+            "api_base": "https://generativelanguage.googleapis.com/",
+            "authentication": {
+                "key": "${GEMINI_API_KEY}",
+                "query_param": "key",
+                "type": "query_key"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1beta/models"
+            },
+            "enabled": false,
+            "id": "gemini",
+            "method": "POST",
+            "name": "Gemini",
+            "timeout": 300,
+            "api_style": "openai"
+        },
+        "ollama": {
+            "api_base": "http://host.docker.internal:11434/",
+            "authentication": {
+                "header": "Authorization",
+                "token": "ollama",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": false,
+            "id": "ollama",
+            "method": "POST",
+            "name": "Ollama",
+            "proxy": {},
+            "timeout": 300,
+            "api_style": "openai"
+        },
+        "modelscope": {
+            "api_base": "https://api-inference.modelscope.cn/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${MODELSCOPE_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": false,
+            "id": "modelscope",
+            "method": "POST",
+            "name": "modelscope",
+            "timeout": 300,
+            "proxy": {}
+        },
+        "yourapi": {
+            "api_base": "https://api.yourapi.cn/",
+            "api_style": "openai",
+            "authentication": {
+                "header": "Authorization",
+                "token": "${YOURAPI_API_KEY}",
+                "type": "bearer"
+            },
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "enabled": false,
+            "id": "yourapi",
+            "method": "POST",
+            "name": "yourapi",
+            "timeout": 300,
+            "proxy": {}
+        },
+        "freeonlyinlinuxdo": {
+            "id": "freeonlyinlinuxdo",
+            "name": "freeonlyinlinuxdo",
+            "api_style": "anthropic",
+            "api_base": "https://freeonlyinlinuxdo.alencryenfo.work/",
+            "endpoints": {
+                "create_chat": "/v1/chat/completions",
+                "list_models": "/v1/models"
+            },
+            "method": "POST",
+            "timeout": 300,
+            "enabled": false
+        }
+    }
+}

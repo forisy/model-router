@@ -1,0 +1,8 @@
+__pycache__
+*.log
+.env
+*.local
+*.bak
+*.db
+*.flag
+tmp
